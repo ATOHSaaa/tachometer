@@ -152,11 +152,14 @@
         const goalInput = document.getElementById('goal-chars');
         const clearBtn = document.getElementById('clear-btn');
 
+        // 初期実装時のキー名（変更すると既存の保存データが読めなくなる）
+        const STORAGE_KEY = 'speed-gauge-content';
+
         let charHistory = []; 
         let lastInputTime = Date.now();
 
         // ロード時にデータを復元
-        const savedData = localStorage.getItem('speed-gauge-content');
+        const savedData = localStorage.getItem(STORAGE_KEY);
         if (savedData) {
             editor.value = savedData;
             setTimeout(() => updateDashboard(), 100);
@@ -171,7 +174,7 @@
             // 削除された場合も履歴として記録（速度低下として反映される）
             charHistory.push({ time: now, count: currentLength });
             
-            localStorage.setItem('speed-gauge-content', editor.value);
+            localStorage.setItem(STORAGE_KEY, editor.value);
             updateDashboard();
         });
 
@@ -185,7 +188,7 @@
             const currentLength = editor.value.length;
             const goal = parseInt(goalInput.value) || 1;
             
-            // 直近5分間のデータで平均を出す
+            // 直近5分間の履歴から速度を算出
             const fiveMinutesAgo = now - 300000;
             charHistory = charHistory.filter(entry => entry.time > fiveMinutesAgo);
 
@@ -234,7 +237,7 @@
         clearBtn.addEventListener('click', () => {
             if (confirm("内容をすべて消去しますか？")) {
                 editor.value = '';
-                localStorage.removeItem('speed-gauge-content');
+                localStorage.removeItem(STORAGE_KEY);
                 charHistory = [];
                 lastInputTime = Date.now();
                 updateDashboard();

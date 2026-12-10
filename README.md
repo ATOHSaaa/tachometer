@@ -2,6 +2,11 @@
 
 ブラウザ上でテキストを書きながら、執筆速度（文字/分）・目標までの残り時間・進捗をリアルタイムに表示するシンプルな執筆メーターです。
 
+## 公開URL・デモ
+
+- **GitHub Pages（公開中）**: [https://atohsaaa.github.io/tachometer/](https://atohsaaa.github.io/tachometer/)  
+  - `main` ブランチのルート（`index.html`）から配信（GitHub Pages API で確認）
+
 ## 主な機能
 
 - **執筆速度の表示** — 直近5分間の入力履歴から、文字数/分を算出して表示します。
@@ -14,7 +19,7 @@
 
 ## 使い方
 
-1. `index.html` をブラウザで開きます。
+1. 上記 [公開デモ](https://atohsaaa.github.io/tachometer/) を開くか、ローカルで `index.html` をブラウザで開きます。
 2. テキストエリアに執筆を開始します。削除や編集も自由に行えます。
 3. 上部のダッシュボードで速度・進捗・ETA を確認し、必要に応じて目標文字数を調整します。
 
